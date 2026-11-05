@@ -1,0 +1,13 @@
+farm             1
+zone             1
+stage_target     4
+crop_batch       1
+sensor           6
+actuator         12
+sensor_reading   103680
+control_log      32532
+alert            4
+pollination_log  70
+fruit            685
+harvest_log      33
+daily_summary    120
