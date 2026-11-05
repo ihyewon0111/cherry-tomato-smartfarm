@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## v1.1 — 2026-11-06
+- feat(db): SQLite 저장 계층 `smartfarm/db.py` (13개 테이블), `--db` 옵션
+- test(db): DB 테스트 6건 추가 → 전체 23 passed (75일 수확 0건 테스트 실패 → 100일로 수정)
+- docs: ERD, 시퀀스 다이어그램 4종, 스키마·질의 SQL과 결과
+- 발견 이슈: #2 환기 ON/OFF 채터링(6,670회), #3 육묘기 온도 유지율 44.6% — 다음 버전에서 처리
+
 ## v1.0 — 2026-11-06
 - 보고서용 그림 생성 스크립트(`tools/make_charts.py`) 및 그림 4종
 - 프롬프트 스크립트 기록(`prompts/PROMPT_LOG.md`)

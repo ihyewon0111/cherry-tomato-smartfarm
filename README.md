@@ -17,7 +17,7 @@
 ## 실행 방법
 
 ```bash
-python -m smartfarm.main --days 120     # 120일 재배 시뮬레이션
+python -m smartfarm.main --days 120 --db output/smartfarm.db   # 120일 시뮬레이션 + DB 저장
 python -m pytest -q                     # 단위 테스트
 ```
 
@@ -30,9 +30,14 @@ cherry-tomato-smartfarm/
 │   ├── sensors.py        # 센서 시뮬레이터
 │   ├── seeding.py
 │   ├── harvest.py
+│   ├── db.py             # SQLite 저장 계층 (13개 테이블)
 │   ├── controllers/      # 광·환경·양액·수분 제어기
 │   └── main.py           # 통합 제어 루프
 ├── tests/                # 단위 테스트
 ├── docs/                 # 요구사항·설계 문서
+│   ├── db/               # schema.sql, queries.sql, 질의 결과
+│   ├── diagrams/         # 시퀀스 다이어그램·ERD 원본(Mermaid)
+│   ├── figures/          # 보고서용 그림(PNG)
+│   └── results/          # 시뮬레이션·테스트 로그
 └── prompts/              # 생성형 AI 프롬프트 이력
 ```
