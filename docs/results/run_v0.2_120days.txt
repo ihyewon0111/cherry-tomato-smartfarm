@@ -1,0 +1,9 @@
+                    days: 120
+        germination_rate: 91.4
+   avg_temp_in_range_pct: 78.6
+                 avg_dli: 21.4
+         total_led_hours: 358.5
+        total_pollinated: 1609
+          vibration_days: 15
+         total_harvested: 685
+                  alerts: 4

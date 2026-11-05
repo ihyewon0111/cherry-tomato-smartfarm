@@ -1,0 +1,8 @@
+E       assert True is False
+E        +  where True = decide(par=120, hour=7, target_dli=12, photoperiod=16)
+E        +    where decide = <smartfarm.controllers.light.LightController object at 0x7fc67bae88a0>.decide
+
+tests/test_controllers.py:137: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_controllers.py::test_led_not_wasted_on_sunny_morning - asse...
+1 failed, 16 passed in 0.04s

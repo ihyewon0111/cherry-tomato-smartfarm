@@ -1,0 +1,35 @@
+{
+  "summary": {
+    "days": 120,
+    "germination_rate": 91.4,
+    "avg_temp_in_range_pct": 78.6,
+    "avg_dli": 21.4,
+    "total_led_hours": 358.5,
+    "total_pollinated": 1609,
+    "vibration_days": 15,
+    "total_harvested": 685,
+    "alerts": 4
+  },
+  "alerts_sample": [
+    {
+      "day": 72,
+      "hour": 20.0,
+      "msg": "고온 22.3℃"
+    },
+    {
+      "day": 80,
+      "hour": 20.0,
+      "msg": "고온 22.27℃"
+    },
+    {
+      "day": 101,
+      "hour": 20.0,
+      "msg": "고온 22.03℃"
+    },
+    {
+      "day": 110,
+      "hour": 20.0,
+      "msg": "고온 22.38℃"
+    }
+  ]
+}

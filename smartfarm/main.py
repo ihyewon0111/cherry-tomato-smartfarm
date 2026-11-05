@@ -27,7 +27,7 @@ def fake_fruit_pixels(rng, maturity: float, n=50):
     return pix
 
 
-def run(days: int = 90, seed: int = 42, out_dir: str = "output") -> dict:
+def run(days: int = 120, seed: int = 42, out_dir: str = "output") -> dict:
     os.makedirs(out_dir, exist_ok=True)
     rng = random.Random(seed)
     sim = GreenhouseSimulator(seed)
@@ -118,7 +118,7 @@ def run(days: int = 90, seed: int = 42, out_dir: str = "output") -> dict:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="방울토마토 스마트팜 시뮬레이션")
-    ap.add_argument("--days", type=int, default=90)
+    ap.add_argument("--days", type=int, default=120)
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
     s = run(args.days, args.seed)

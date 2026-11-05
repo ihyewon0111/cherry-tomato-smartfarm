@@ -17,7 +17,7 @@
 ## 실행 방법
 
 ```bash
-python -m smartfarm.main --days 90      # 90일 재배 시뮬레이션
+python -m smartfarm.main --days 120     # 120일 재배 시뮬레이션
 python -m pytest -q                     # 단위 테스트
 ```
 

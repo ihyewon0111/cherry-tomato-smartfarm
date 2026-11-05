@@ -128,3 +128,10 @@ def test_harvest_plan_sorted_by_truss():
     fruits = [Fruit("b", 2, [RED] * 10), Fruit("a", 1, [RED] * 10), Fruit("c", 1, [GREEN] * 10)]
     plan = plan_harvest(fruits)
     assert [f.fruit_id for f in plan] == ["a", "b"]
+
+
+def test_led_not_wasted_on_sunny_morning():
+    """[이슈 #1] 맑은 날 아침에는 남은 자연광으로 DLI를 채울 수 있으므로 LED를 켜지 않아야 한다."""
+    lc = LightController()
+    lc.natural_dli_yesterday = 25.0      # 어제 자연광만으로 25 mol 확보
+    assert lc.decide(par=120, hour=7, target_dli=12, photoperiod=16) is False
