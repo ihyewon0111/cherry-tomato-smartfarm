@@ -1,0 +1,91 @@
+erDiagram
+    farm ||--o{ zone : "보유"
+    zone ||--o{ crop_batch : "재배"
+    zone ||--o{ sensor : "설치"
+    zone ||--o{ actuator : "설치"
+    zone ||--o{ alert : "발생"
+    stage_target ||--o{ crop_batch : "현재단계"
+    stage_target ||--o{ daily_summary : "적용"
+    sensor ||--o{ sensor_reading : "측정"
+    actuator ||--o{ control_log : "제어"
+    crop_batch ||--o{ pollination_log : "수분기록"
+    crop_batch ||--o{ fruit : "착과"
+    crop_batch ||--o{ harvest_log : "수확"
+    crop_batch ||--o{ daily_summary : "일일요약"
+    farm { int farm_id PK
+           text name
+           text location
+           real area_m2 }
+    zone { int zone_id PK
+           int farm_id FK
+           text name
+           real area_m2 }
+    stage_target { int stage_id PK
+           text name UK
+           int start_day
+           real day_temp_min_max
+           real night_temp_min_max
+           real hum_min_max
+           real ec_min_max
+           real ph_min_max
+           real dli_target
+           int photoperiod }
+    crop_batch { int batch_id PK
+           int zone_id FK
+           text variety
+           text sow_date
+           int tray_cells
+           real germination_rate
+           int current_stage_id FK }
+    sensor { int sensor_id PK
+           int zone_id FK
+           text kind
+           text unit
+           real valid_min
+           real valid_max }
+    actuator { int actuator_id PK
+           int zone_id FK
+           text kind }
+    sensor_reading { int reading_id PK
+           int sensor_id FK
+           text ts
+           real value
+           int is_valid }
+    control_log { int log_id PK
+           int actuator_id FK
+           text ts
+           int state
+           text reason }
+    alert { int alert_id PK
+           int zone_id FK
+           text ts
+           text level
+           text message
+           int acknowledged }
+    pollination_log { int batch_id PK,FK
+           text date PK
+           int new_flowers
+           real bee_visits
+           int vibration
+           int pollinated }
+    fruit { text fruit_id PK
+           int batch_id FK
+           int truss_no
+           text set_date
+           real red_ratio
+           text ripeness
+           text harvested_at }
+    harvest_log { int harvest_id PK
+           int batch_id FK
+           text date
+           int fruit_count
+           real est_weight_g }
+    daily_summary { int batch_id PK,FK
+           text date PK
+           int stage_id FK
+           real avg_temp
+           real temp_in_range_pct
+           real dli
+           real led_hours
+           real ec
+           real ph }

@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    participant M as 통합제어루프
+    participant L as LightController (v0.2)
+    participant LED as LED 보광등
+    participant D as DB
+    Note over L: 자정: reset_day()<br/>어제 자연광 DLI 저장
+    M->>L: decide(par, hour, target_dli, photoperiod)
+    L->>L: dli_today += 자연광 PAR × 10분
+    alt 광주기 밖 (hour ≥ 6 + photoperiod)
+        L-->>M: OFF
+    else 누적 DLI ≥ 목표
+        L-->>M: OFF
+    else 누적 + 남은 자연광 예측(어제×남은비율×0.8) ≥ 목표
+        Note right of L: 이슈 #1 수정 핵심<br/>맑은 날 아침 불필요 점등 방지
+        L-->>M: OFF
+    else 목표 미달 예상
+        L->>L: dli_today += LED 250µmol × 10분
+        L-->>M: ON
+    end
+    M->>LED: ON/OFF 적용
+    M->>D: control_log (상태 변화 시)

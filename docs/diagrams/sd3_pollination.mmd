@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+    participant M as 통합제어루프 (하루 1회, 개화 50일~)
+    participant P as PollinationManager
+    participant B as 뒤영벌 벌통<br/>(방문수 센서)
+    participant VB as 진동수분기
+    participant D as DB
+    participant U as 관리자 앱
+    M->>B: 꽃당 방문 수 조회
+    B-->>M: avg_bee_visits
+    M->>P: daily_update(new_flowers, visits, avg_temp, avg_par)
+    P->>P: bee_activity_ok? (15~30℃, PAR > 100)
+    alt 벌 활동 불가 또는 방문 수 < 3회
+        P->>VB: 진동수분 가동
+        P-->>M: vibration=True, 수분율 85%
+    else 정상
+        P-->>M: vibration=False, 수분율 95%
+    end
+    M->>D: log_pollination() → pollination_log
+    opt 방문 수 < 1회
+        P-->>M: alert "벌통 교체/보충 필요"
+        M->>D: log_alert(WARN) → alert
+        D-->>U: 경보 알림
+    end

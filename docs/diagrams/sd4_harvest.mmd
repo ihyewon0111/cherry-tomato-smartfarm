@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant M as 통합제어루프 (하루 1회, 70일~)
+    participant CAM as 카메라
+    participant H as 수확모듈 harvest.py
+    participant R as 수확 로봇/작업자
+    participant D as DB
+    M->>CAM: 과실 촬영 요청
+    CAM-->>M: 과실별 픽셀(RGB) 목록
+    loop 과실마다
+        M->>H: Fruit(id, truss, pixels).stage
+        H->>H: red_ratio() → 숙도 4단계 판정
+    end
+    M->>H: plan_harvest(fruits)
+    H-->>M: 완숙(적색 ≥ 80%) 과실, 화방 번호 순 정렬
+    M->>R: 수확 작업 지시 (화방 순)
+    R-->>M: 수확 완료
+    M->>D: log_harvest() → fruit, harvest_log

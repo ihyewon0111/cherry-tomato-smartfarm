@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    participant M as 통합제어루프<br/>main.run()
+    participant S as 센서계층<br/>GreenhouseSimulator
+    participant V as 범위검사<br/>is_valid()
+    participant C as 환경제어기<br/>ClimateController
+    participant N as 양액제어기<br/>NutrientController
+    participant L as 광제어기<br/>LightController
+    participant A as 구동기<br/>(난방·냉방·환기·LED·도징)
+    participant D as DB<br/>FarmDB(SQLite)
+    loop 10분마다 (하루 144회, NFR-01)
+        M->>S: step(hour, day, actions)
+        S-->>M: Reading(temp, humidity, co2, par, ec, ph)
+        M->>D: log_readings() → sensor_reading
+        M->>V: is_valid(각 센서값)
+        alt 측정범위 밖 (NFR-02)
+            V-->>M: False
+            M->>D: log_alert(CRITICAL, "센서 이상") → alert
+        end
+        M->>C: decide(temp, humidity, co2, hour, stage)
+        C-->>M: heater/cooler/vent/fogger/co2
+        M->>N: decide(ec, ph, stage)
+        N-->>M: dose_a_b/dilute/dose_acid/irrigation
+        M->>L: decide(par, hour, dli_target, photoperiod)
+        L-->>M: led ON/OFF
+        M->>A: 구동 명령 적용
+        M->>D: log_actions() → control_log (상태 변화 시만)
+        opt temp > 목표상한 + 5℃ (FR-08)
+            M->>D: log_alert(WARN, "고온") → alert
+        end
+    end
+    M->>D: log_daily() → daily_summary
