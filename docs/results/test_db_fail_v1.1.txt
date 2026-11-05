@@ -1,0 +1,28 @@
+tests/test_controllers.py::test_germination_window PASSED                [ 60%]
+tests/test_controllers.py::test_ripeness_classification PASSED           [ 65%]
+tests/test_controllers.py::test_harvest_plan_sorted_by_truss PASSED      [ 69%]
+tests/test_controllers.py::test_led_not_wasted_on_sunny_morning PASSED   [ 73%]
+tests/test_db.py::test_schema_has_13_tables PASSED                       [ 78%]
+tests/test_db.py::test_master_data_loaded PASSED                         [ 82%]
+tests/test_db.py::test_control_log_records_only_state_changes PASSED     [ 86%]
+tests/test_db.py::test_invalid_reading_flagged PASSED                    [ 91%]
+tests/test_db.py::test_foreign_key_enforced PASSED                       [ 95%]
+tests/test_db.py::test_simulation_persists_to_db FAILED                  [100%]
+
+=================================== FAILURES ===================================
+________________________ test_simulation_persists_to_db ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_simulation_persists_to_db0')
+
+    def test_simulation_persists_to_db(tmp_path):
+        path = tmp_path / "farm.db"
+        s = run(days=75, out_dir=str(tmp_path), db_path=str(path))
+        con = sqlite3.connect(path)
+        assert con.execute("SELECT COUNT(*) FROM daily_summary").fetchone()[0] == 75
+>       assert con.execute("SELECT SUM(fruit_count) FROM harvest_log").fetchone()[0] == s["total_harvested"]
+E       assert None == 0
+
+tests/test_db.py:53: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_db.py::test_simulation_persists_to_db - assert None == 0
+========================= 1 failed, 22 passed in 0.45s =========================

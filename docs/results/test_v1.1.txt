@@ -1,0 +1,28 @@
+plugins: platformdirs-4.13.3, anyio-4.15.1
+collecting ... collected 23 items
+
+tests/test_controllers.py::test_stage_selection PASSED                   [  4%]
+tests/test_controllers.py::test_sensor_range_check PASSED                [  8%]
+tests/test_controllers.py::test_led_on_when_dark_in_photoperiod PASSED   [ 13%]
+tests/test_controllers.py::test_led_off_outside_photoperiod PASSED       [ 17%]
+tests/test_controllers.py::test_led_off_when_dli_reached PASSED          [ 21%]
+tests/test_controllers.py::test_heater_on_when_cold_and_hysteresis PASSED [ 26%]
+tests/test_controllers.py::test_cooler_and_vent_when_hot PASSED          [ 30%]
+tests/test_controllers.py::test_night_uses_night_target PASSED           [ 34%]
+tests/test_controllers.py::test_humidity_control PASSED                  [ 39%]
+tests/test_controllers.py::test_nutrient_dosing PASSED                   [ 43%]
+tests/test_controllers.py::test_irrigation_schedule_daytime_only PASSED  [ 47%]
+tests/test_controllers.py::test_vibration_assist_when_bees_inactive PASSED [ 52%]
+tests/test_controllers.py::test_bee_hive_alert PASSED                    [ 56%]
+tests/test_controllers.py::test_germination_window PASSED                [ 60%]
+tests/test_controllers.py::test_ripeness_classification PASSED           [ 65%]
+tests/test_controllers.py::test_harvest_plan_sorted_by_truss PASSED      [ 69%]
+tests/test_controllers.py::test_led_not_wasted_on_sunny_morning PASSED   [ 73%]
+tests/test_db.py::test_schema_has_13_tables PASSED                       [ 78%]
+tests/test_db.py::test_master_data_loaded PASSED                         [ 82%]
+tests/test_db.py::test_control_log_records_only_state_changes PASSED     [ 86%]
+tests/test_db.py::test_invalid_reading_flagged PASSED                    [ 91%]
+tests/test_db.py::test_foreign_key_enforced PASSED                       [ 95%]
+tests/test_db.py::test_simulation_persists_to_db PASSED                  [100%]
+
+============================== 23 passed in 1.36s ==============================
