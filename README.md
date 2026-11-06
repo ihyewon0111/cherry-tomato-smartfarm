@@ -41,3 +41,13 @@ cherry-tomato-smartfarm/
 │   └── results/          # 시뮬레이션·테스트 로그
 └── prompts/              # 생성형 AI 프롬프트 이력
 ```
+
+## GitHub에 올리기
+
+```bash
+git remote add origin https://github.com/<아이디>/cherry-tomato-smartfarm.git
+git branch -M main
+git push -u origin main
+git push origin --tags      # v1.0, v1.1, v1.2
+```
+
