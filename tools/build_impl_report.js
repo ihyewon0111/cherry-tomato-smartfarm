@@ -108,18 +108,12 @@ S(new Paragraph({ spacing: { before: 300, after: 200 }, alignment: AlignmentType
 S(new Paragraph({ alignment: AlignmentType.CENTER, children: [run("실제 구현 보고서", { size: 48, bold: true })] }));
 S(new Paragraph({ spacing: { before: 300 }, alignment: AlignmentType.CENTER, border: { top: { style: BorderStyle.SINGLE, size: 8, color: C_MAIN, space: 12 } }, children: [run("「시스템 구축 보고서」 후속 — 실제 장비용 코드와 운영 체계", { size: 24, color: "000000" })] }));
 S(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 1400 }, children: [] }));
-const coverRows = [["과목명", ""], ["담당 교수", ""], ["학과 / 학번", ""], ["성명", ""], ["제출일", "2026년 12월 24일"], ["문서 버전", "v3.0 (Git 태그 v3.0)"]];
+const coverRows = [["과목명", ""], ["담당 교수", ""], ["학과 / 학번", ""], ["성명", ""], ["제출일", "2026년 12월 24일"]];
 S(new Table({ width: { size: 6000, type: WidthType.DXA }, columnWidths: [1800, 4200], alignment: AlignmentType.CENTER,
   rows: coverRows.map(([a, b]) => new TableRow({ children: [cell(a, 1800, { fill: C_HEAD, bold: true, align: AlignmentType.CENTER, size: 20 }), cell(b, 4200, { size: 20 })] })) }));
 S(brk());
 
 // ================= 문서 정보 + 목차 =================
-S(new Paragraph({ spacing: { after: 120 }, children: [run("문서 개정 이력", { bold: true, size: 26, color: C_MAIN })] }));
-SP(table(["버전", "내용", "보고서"], [
-  ["v1.3", "가상 온실(시뮬레이션) 기반 스마트팜 완성, DB 설계, 시퀀스 다이어그램", "「시스템 구축 보고서」"],
-  ["v2.0", "관리자 사이트, 관제 화면, GA4 연동, 실시간 실행기", "이 보고서"],
-  ["v3.0", "실제 장비용 코드: 장치 계층, 안전장치, 제어 서비스, 시험 27개 추가", "이 보고서"],
-], [1.1, 6.2, 2.7], { center: [0] }));
 // ================= 들어가며 =================
 S(H1("들어가며"));
 S(P("이 보고서는 앞서 제출한 「시스템 구축 보고서」(v1.3)의 후속이다. 앞 보고서에서는 손으로 하던 방울토마토 농사 6단계를 시스템으로 바꾸는 방법을 제안하고, 컴퓨터 속 가상 온실에서 120일 동안 재배해 시스템이 동작함을 확인했다. 그 결과 발아율 91.4%, 수확 685개를 얻었고, 빛이 부족할 때만 LED를 켜도록 개선해 LED 사용 시간을 약 26% 줄였다."));
@@ -363,7 +357,7 @@ S(P("동시에, 시뮬레이션에서는 드러나지 않던 문제가 실제 �
 S(P("저장소: github.com/ihyewon0111/cherry-tomato-smartfarm (실제 장비 코드는 hardware-v3 브랜치, 태그 v3.0)", { run: { size: 18, color: "000000" } }));
 
 // ---------- 문서 ----------
-const hdr = () => ({ default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: "A6A6A6", space: 4 } }, children: [run("방울토마토 스마트팜 실제 구현 보고서 v3.0", { size: 16, color: "000000" })] })] }) });
+const hdr = () => ({ default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: "A6A6A6", space: 4 } }, children: [run("방울토마토 스마트팜 실제 구현 보고서", { size: 16, color: "000000" })] })] }) });
 const ftr = () => ({ default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ children: ["- ", PageNumber.CURRENT, " -"], font: FONT, size: 18, color: "000000" })] })] }) });
 const sections = [];
 let cur = [], orient = "portrait", first = true;
