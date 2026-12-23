@@ -69,7 +69,7 @@ ch.push(new Paragraph({ spacing: { before: 2400 }, alignment: AlignmentType.CENT
 ch.push(new Paragraph({ spacing: { before: 300, after: 200 }, alignment: AlignmentType.CENTER, children: [run("방울토마토 스마트팜", { size: 56, bold: true })] }));
 ch.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [run("소스 코드", { size: 44, bold: true })] }));
 ch.push(new Paragraph({ spacing: { before: 300, after: 1400 }, alignment: AlignmentType.CENTER, border: { top: { style: BorderStyle.SINGLE, size: 8, color: "000000", space: 12 } }, children: [run("관제 웹(대시보드)과 실제 장비 제어 코드", { size: 24 })] }));
-const cover = [["과목명", ""], ["담당 교수", ""], ["학과 / 학번", ""], ["성명", ""], ["제출일", "2026년 12월 24일"]];
+const cover = [["과목명", "데이터 기획 및 분석"], ["담당 교수", "서만석 교수님"], ["학과 / 학번", "빅데이터과 / 2402205"], ["성명", "이혜원"], ["제출일", "2026년 12월 24일"]];
 ch.push(new Table({ width: { size: 6000, type: WidthType.DXA }, columnWidths: [1800, 4200], alignment: AlignmentType.CENTER,
   rows: cover.map(([a, b]) => new TableRow({ children: [cell(a, 1800, { fill: GRAY, bold: true, align: AlignmentType.CENTER, size: 20 }), cell(b, 4200, { size: 20 })] })) }));
 ch.push(new Paragraph({ spacing: { before: 600 }, alignment: AlignmentType.CENTER, children: [run("GitHub", { bold: true, size: 20 })] }));

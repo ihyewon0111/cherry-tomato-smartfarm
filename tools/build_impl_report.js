@@ -114,7 +114,7 @@ S(new Paragraph({ spacing: { before: 300, after: 200 }, alignment: AlignmentType
 S(new Paragraph({ alignment: AlignmentType.CENTER, children: [run("실제 구현 보고서", { size: 48, bold: true })] }));
 S(new Paragraph({ spacing: { before: 300 }, alignment: AlignmentType.CENTER, border: { top: { style: BorderStyle.SINGLE, size: 8, color: C_MAIN, space: 12 } }, children: [run("「시스템 구축 보고서」 후속 — 실제 장비용 코드와 운영 체계", { size: 24, color: "000000" })] }));
 S(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 1400 }, children: [] }));
-const coverRows = [["과목명", ""], ["담당 교수", ""], ["학과 / 학번", ""], ["성명", ""], ["제출일", "2026년 12월 24일"]];
+const coverRows = [["과목명", "데이터 기획 및 분석"], ["담당 교수", "서만석 교수님"], ["학과 / 학번", "빅데이터과 / 2402205"], ["성명", "이혜원"], ["제출일", "2026년 12월 24일"]];
 S(new Table({ width: { size: 6000, type: WidthType.DXA }, columnWidths: [1800, 4200], alignment: AlignmentType.CENTER,
   rows: coverRows.map(([a, b]) => new TableRow({ children: [cell(a, 1800, { fill: C_HEAD, bold: true, align: AlignmentType.CENTER, size: 20 }), cell(b, 4200, { size: 20 })] })) }));
 S(new Paragraph({ spacing: { before: 600 }, alignment: AlignmentType.CENTER, children: [run("실제 코드 (GitHub)", { bold: true, size: 20 })] }));
