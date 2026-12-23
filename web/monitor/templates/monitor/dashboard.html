@@ -1,0 +1,95 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>방울토마토 스마트팜 관제</title>
+<link rel="stylesheet" href="{% static 'monitor/dashboard.css' %}">
+{% if GA4_ID %}
+<!-- GA4: 화면 방문은 자동 수집, 그래프 기간 변경·경보 확인·관리자 이동은 dashboard.js에서 이벤트로 보냄 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ GA4_ID }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '{{ GA4_ID }}');
+</script>
+{% endif %}
+<!-- 그래프 라이브러리(Chart.js 4.4.1, MIT)를 함께 넣어 두어 인터넷이 없는 농장 내부망에서도 동작 -->
+<script src="{% static 'monitor/vendor/chart.umd.min.js' %}"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="dot"></span>
+    <div>
+      <h1>방울토마토 스마트팜 관제</h1>
+      <p id="clock">데이터를 불러오는 중…</p>
+    </div>
+  </div>
+  <nav>
+    <span id="live" class="live">● 실시간</span>
+    <a href="{% url 'admin:index' %}" id="to-admin">관리자 사이트</a>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+      <button type="submit" class="linkbtn">로그아웃 ({{ user.username }})</button>
+    </form>
+  </nav>
+</header>
+
+<main>
+  <section class="kpis">
+    <div class="kpi"><span>재배</span><b id="k-day">-</b></div>
+    <div class="kpi"><span>생육 단계</span><b id="k-stage">-</b></div>
+    <div class="kpi"><span>누적 수분</span><b id="k-poll">-</b></div>
+    <div class="kpi"><span>누적 수확</span><b id="k-harvest">-</b></div>
+    <div class="kpi" id="k-alert-box"><span>미확인 경보</span><b id="k-alert">-</b></div>
+  </section>
+
+  <h2>현재 센서 값</h2>
+  <section class="sensors" id="sensors"></section>
+
+  <section class="mid">
+    <div class="card trend">
+      <div class="card-head">
+        <h3>최근 추이</h3>
+        <div class="seg" id="range">
+          {% for h in series_hours %}<button data-h="{{ h }}"{% if h == 24 %} class="on"{% endif %}>{{ h }}시간</button>{% endfor %}
+        </div>
+      </div>
+      <div class="chart"><canvas id="c-temp"></canvas></div>
+      <div class="chart"><canvas id="c-hum"></canvas></div>
+      <div class="chart"><canvas id="c-ec"></canvas></div>
+    </div>
+    <div class="side">
+      <div class="card">
+        <h3>장치 상태</h3>
+        <div class="devices" id="devices"></div>
+      </div>
+      <div class="card">
+        <h3>경보</h3>
+        <div id="alerts"><p class="muted">미확인 경보가 없습니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>최근 7일 요약</h3>
+    <table class="summary">
+      <thead><tr><th>날짜</th><th>생육 단계</th><th>평균 온도</th><th>온도 목표 유지율</th><th>빛 총량(DLI)</th><th>LED</th><th>수확</th></tr></thead>
+      <tbody id="summary"></tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+  window.FARM = {
+    statusUrl: "{% url 'api_status' %}",
+    seriesUrl: "{% url 'api_series' %}",
+    ackUrl: "/api/alerts/ID/ack/",
+    csrf: "{{ csrf_token }}",
+    refreshMs: 5000,
+  };
+</script>
+<script src="{% static 'monitor/dashboard.js' %}"></script>
+</body>
+</html>
