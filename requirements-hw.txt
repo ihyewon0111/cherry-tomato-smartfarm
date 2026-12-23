@@ -1,0 +1,6 @@
+# 실제 장비(라즈베리파이)용 추가 패키지 — v3.0
+pymodbus>=3.6          # RS-485 Modbus 센서
+gpiozero>=2.0          # GPIO 릴레이, 벌통 계수기
+opencv-python-headless>=4.8   # 열매 찾기 (라즈베리파이 카메라는 apt install python3-picamera2)
+numpy>=1.24
+pytest>=8

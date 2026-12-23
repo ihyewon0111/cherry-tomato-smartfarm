@@ -1,0 +1,24 @@
+# /etc/systemd/system/smartfarm.service
+# 설치: sudo cp deploy/smartfarm.service /etc/systemd/system/ && sudo systemctl enable --now smartfarm
+[Unit]
+Description=Cherry tomato smart farm controller
+After=network.target
+Wants=network.target
+
+[Service]
+Type=notify
+User=smartfarm
+Group=smartfarm
+SupplementaryGroups=gpio dialout video
+WorkingDirectory=/opt/cherry-tomato-smartfarm
+ExecStart=/opt/cherry-tomato-smartfarm/.venv/bin/python -m smartfarm.service --config config/farm.toml
+# 10분 주기마다 '살아 있음'을 알린다. 15분 동안 소식이 없으면 멈춘 것으로 보고 다시 시작한다.
+WatchdogSec=900
+Restart=always
+RestartSec=10
+# 멈출 때 프로그램이 모든 장치를 끌 시간을 준다
+TimeoutStopSec=30
+RuntimeDirectory=smartfarm
+
+[Install]
+WantedBy=multi-user.target
