@@ -17,3 +17,13 @@
 6. 결과: 시험 50개 통과, 최소 유지 시간으로 환기창 켜짐 5일 282회 → 164회
 
 → 산출물: `smartfarm/hw/`, `smartfarm/safety.py`, `smartfarm/service.py`, `config/farm.example.toml`, `deploy/smartfarm.service`, `requirements-hw.txt`, `tests/test_hw.py`·`test_safety.py`·`test_service.py`, `docs/HARDWARE_GUIDE.md`
+
+# P20. 실제 구현 보고서 요청 (원문)
+
+```
+실제 보고서를 만들어줘. 전에 완성했던 보고서의 내용과 이어지게끔. ~이다. 한다. 체로. 그리고 몇절 몇절 이렇게 하면 헷갈리니 정확히 정리해서 다른 표현 써줘
+```
+
+- 확인 질문으로 형식(Word)과 구성(앞 보고서를 이어받는 별도 보고서)을 정함
+- 문체를 '~이다/한다'로 통일, 'O.O절' 번호 참조 대신 장 제목으로 가리킴, 소제목 번호 없앰
+→ 산출물: `방울토마토_스마트팜_실제구현보고서.docx` (18쪽), `tools/build_impl_report.js`, `docs/figures/hw_architecture.png`
