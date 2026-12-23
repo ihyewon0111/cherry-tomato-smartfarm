@@ -6,7 +6,7 @@ const path = require("path");
 const {
   Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, ImageRun,
   AlignmentType, HeadingLevel, LevelFormat, WidthType, ShadingType, BorderStyle,
-  PageBreak, TableOfContents, Header, Footer, PageNumber, PageOrientation,
+  PageBreak, TableOfContents, ExternalHyperlink, Header, Footer, PageNumber, PageOrientation,
 } = require("docx");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -39,6 +39,12 @@ const H2 = (t) => new Paragraph({ heading: HeadingLevel.HEADING_2, children: [ru
 const H3 = (t, pb = false) => new Paragraph({ heading: HeadingLevel.HEADING_3, children: [run(t)], pageBreakBefore: pb });
 const B = (t, lvl = 0) => new Paragraph({ numbering: { reference: "bul", level: lvl }, children: rich(t), spacing: { after: 60, line: 290 } });
 const N = (t, ref = "num") => new Paragraph({ numbering: { reference: ref, level: 0 }, children: rich(t), spacing: { after: 60, line: 290 } });
+// 링크: 글자색 검정 + 밑줄 (클릭하면 열림)
+const GH = "https://github.com/ihyewon0111/cherry-tomato-smartfarm";
+const CODE_URL = GH + "/tree/hardware-v3";
+const link = (url, text, o = {}) => new ExternalHyperlink({ link: url, children: [run(text || url, { color: "000000", underline: {}, ...o })] });
+const linkCell = (url, width) => new TableCell({ width: { size: width, type: WidthType.DXA }, borders, margins: { top: 60, bottom: 60, left: 100, right: 100 },
+  children: [new Paragraph({ spacing: { after: 0, line: 260 }, children: [link(url, url, { size: 16 })] })] });
 const brk = () => new Paragraph({ children: [new PageBreak()] });
 
 const border = { style: BorderStyle.SINGLE, size: 4, color: "A6A6A6" };
@@ -111,6 +117,8 @@ S(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 1400 }, chi
 const coverRows = [["과목명", ""], ["담당 교수", ""], ["학과 / 학번", ""], ["성명", ""], ["제출일", "2026년 12월 24일"]];
 S(new Table({ width: { size: 6000, type: WidthType.DXA }, columnWidths: [1800, 4200], alignment: AlignmentType.CENTER,
   rows: coverRows.map(([a, b]) => new TableRow({ children: [cell(a, 1800, { fill: C_HEAD, bold: true, align: AlignmentType.CENTER, size: 20 }), cell(b, 4200, { size: 20 })] })) }));
+S(new Paragraph({ spacing: { before: 600 }, alignment: AlignmentType.CENTER, children: [run("실제 코드 (GitHub)", { bold: true, size: 20 })] }));
+S(new Paragraph({ alignment: AlignmentType.CENTER, children: [link(CODE_URL, CODE_URL, { size: 20 })] }));
 S(brk());
 
 // ================= 문서 정보 + 목차 =================
@@ -124,6 +132,27 @@ SP(callout("이 보고서의 핵심", [
   "**무엇을 찾았나**: 시험 중에 실제 온실이었다면 사고로 이어졌을 문제 4개를 찾아 고쳤다. 예를 들어 덜 익은 주황 열매를 '완숙'으로 판정하는 문제가 있었다.",
   "**무엇이 남았나**: 실제 센서와 릴레이에 연결해 돌려 본 적은 아직 없다. 현장 시운전이 다음 단계이다.",
 ], "F2F2F2", "808080"));
+S(H2("실제 코드 확인 방법"));
+S(P("이 보고서에서 설명하는 코드는 모두 GitHub에 공개되어 있어, 로그인 없이 아래 링크를 누르면 바로 볼 수 있다. 실제 장비용 코드는 `hardware-v3` 브랜치에 있다. 저장소 첫 화면은 앞 보고서 시점의 코드(main 브랜치)를 보여 주므로, 반드시 아래 링크로 들어가거나 화면 왼쪽 위의 `main` 단추를 눌러 `hardware-v3`를 고른다."));
+{
+  const ws = [2600, W - 2600];
+  const rows = [
+    ["코드 전체", CODE_URL],
+    ["장치 계층 (센서·릴레이·카메라·벌통)", GH + "/tree/hardware-v3/smartfarm/hw"],
+    ["안전장치", GH + "/blob/hardware-v3/smartfarm/safety.py"],
+    ["제어 서비스", GH + "/blob/hardware-v3/smartfarm/service.py"],
+    ["현장 설정 예시", GH + "/blob/hardware-v3/config/farm.example.toml"],
+    ["자동 시험 코드", GH + "/tree/hardware-v3/tests"],
+    ["설치 안내서", GH + "/blob/hardware-v3/docs/HARDWARE_GUIDE.md"],
+    ["작업 기록 (커밋)", GH + "/commits/hardware-v3"],
+  ];
+  S(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: ws, rows: [
+    new TableRow({ tableHeader: true, children: [cell("내용", ws[0], { fill: C_HEAD, bold: true, align: AlignmentType.CENTER }), cell("링크", ws[1], { fill: C_HEAD, bold: true, align: AlignmentType.CENTER })] }),
+    ...rows.map(([a, u]) => new TableRow({ children: [cell(a, ws[0]), linkCell(u, ws[1])] })),
+  ] }));
+  S(new Paragraph({ spacing: { after: 120 }, children: [] }));
+}
+S(P("코드를 파일로 받으려면 코드 전체 링크로 들어가 초록색 **Code** 단추를 누르고 **Download ZIP**을 고른다. 받은 파일에서 `python -m pytest -q`를 실행하면 이 보고서에 적은 자동 시험 50개를 그대로 다시 돌려 볼 수 있다."));
 S(H2("앞 보고서와 이 보고서의 관계"));
 SP(table(["구분", "「시스템 구축 보고서」(v1.3)", "이 보고서 (v3.0)"], [
   ["다루는 것", "무엇을, 왜 만드는가 (제안·계획·설계·시뮬레이션 결과)", "실제 장비에서 어떻게 돌아가게 하는가 (코드·안전·설치)"],
@@ -319,7 +348,7 @@ SP(codeBox(
 `sudo useradd -r -m -d /opt/cherry-tomato-smartfarm smartfarm
 sudo usermod -aG gpio,dialout,video smartfarm
 sudo -u smartfarm git clone https://github.com/ihyewon0111/cherry-tomato-smartfarm.git /opt/cherry-tomato-smartfarm
-cd /opt/cherry-tomato-smartfarm && sudo -u smartfarm git checkout v3.0
+cd /opt/cherry-tomato-smartfarm && sudo -u smartfarm git checkout hardware-v3
 sudo apt install -y python3-venv python3-picamera2
 sudo -u smartfarm python3 -m venv --system-site-packages .venv
 sudo -u smartfarm .venv/bin/pip install -r requirements-hw.txt
@@ -354,7 +383,7 @@ SP(table(["과제", "지금 상태", "해야 할 일"], [
 S(H2("맺음말"));
 S(P("앞 보고서에서 '센서 부분만 바꾸면 실제 장비에 쓸 수 있게' 층을 나누어 둔 설계가 이번 작업에서 실제로 효과를 냈다. 판단 코드를 한 줄도 고치지 않고 실제 장비용 코드를 붙일 수 있었고, 기존 시험 23개가 그대로 통과해 이를 증명했다."));
 S(P("동시에, 시뮬레이션에서는 드러나지 않던 문제가 실제 장비를 가정하자 여럿 보였다. 주황 열매를 완숙으로 보는 판정 규칙, 10분 동안 켜 두면 위험한 약액 펌프, 감시 신호 하나의 실패가 모든 장치를 끄는 구조가 그 예이다. 이 문제들은 실제 장비를 사기 전에 가짜 장치로 먼저 돌려 본 덕분에 찾을 수 있었다. 다음 단계는 실제 센서 하나부터 연결해 시운전하는 것이다."));
-S(P("저장소: github.com/ihyewon0111/cherry-tomato-smartfarm (실제 장비 코드는 hardware-v3 브랜치, 태그 v3.0)", { run: { size: 18, color: "000000" } }));
+S(new Paragraph({ spacing: { before: 200 }, children: [run("실제 코드: ", { size: 18, bold: true }), link(CODE_URL, CODE_URL, { size: 18 })] }));
 
 // ---------- 문서 ----------
 const hdr = () => ({ default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: "A6A6A6", space: 4 } }, children: [run("방울토마토 스마트팜 실제 구현 보고서", { size: 16, color: "000000" })] })] }) });
